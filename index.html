@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfbf8">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 短剧的全球生产与消费 · 产业图谱</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#08131d;--fg:#f3f7fa;--sub:#aec1cf;--faint:#8da6b8;--line:#253949;--teal:#51ebcc;--gold:#f8bd6d;--blue:#88b6ff;--purple:#c9a4ff;--pad:clamp(22px,5.6vw,120px);--serif:"Songti SC","Noto Serif CJK SC",STSong,SimSun,Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;background:none;padding:0;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+button:hover,a:hover{color:var(--teal)}
+svg{display:block;flex:none}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+.shell{width:min(100%,2000px);margin:auto;display:flex;min-height:100svh;flex-direction:column}
+header,footer,.row,.brand,.tools,nav,.tabs,.crumb,.pager,.key,.fact,.headline,.footnote,.flex{display:flex;align-items:center}
+header,footer{margin:0 var(--pad);justify-content:space-between;gap:18px}
+header{min-height:clamp(64px,8.6svh,90px);border-bottom:1px solid var(--line)}
+.brand{font-weight:650;letter-spacing:.08em;font-size:18px;gap:11px}
+nav{align-self:stretch;gap:clamp(14px,2.1vw,45px)}
+nav button{position:relative;color:var(--sub);font-size:15px;height:100%;letter-spacing:.02em}
+nav button[aria-current=true]{color:var(--teal);font-weight:600}
+nav button[aria-current=true]:after{content:"";position:absolute;height:2px;background:var(--teal);bottom:-1px;inset-inline:0}
+.tools{gap:18px;color:#d9e4eb;font-size:14px}
+#expand{border:1px solid #38515f;padding:7px 13px;border-radius:7px}
+main{display:flex;flex:1;flex-direction:column;padding:clamp(24px,4svh,66px) var(--pad) 0}
+.headline{justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+.kicker,.mono,.eyebrow{font:600 13px/1.35 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.kicker:before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2{font-family:var(--serif);line-height:1.26;letter-spacing:.025em;text-wrap:balance}
+h1{font-size:clamp(34px,3.35vw,67px);font-weight:700}
+.lead{font-size:clamp(17px,1.37vw,25px);margin-top:11px;color:#c7d6de;line-height:1.65;max-width:60em;text-wrap:pretty}
+.tabs{gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:10px;background:#091622;margin-bottom:2px}
+.tabs button{border-radius:6px;padding:7px clamp(9px,.92vw,20px);font-size:15px;color:var(--sub)}
+.tabs button[aria-pressed=true]{background:#203644;color:white}
+.tabs button:hover{color:white;background:#152936}
+.key i,.bullet{border-radius:50%;background:var(--c);width:8px;height:8px;flex:none}
+.content{display:flex;flex-direction:column;flex:1;justify-content:center;position:relative}
+.stage{flex:1;position:relative;display:grid;place-items:center;margin:12px calc(-1 * var(--pad)) 0;isolation:isolate;background:radial-gradient(ellipse at center,#0d283758,transparent 70%)}
+
+.map{display:block;width:100%;height:clamp(402px,calc(100svh - 364px),840px);overflow:visible;padding:0 calc(var(--pad)*.56)}
+.node{cursor:pointer;transition:opacity .25s;outline:none}
+.node .halo,.node .ring{transition:opacity .2s}
+.node:hover .halo,.node:focus-visible .halo{opacity:.65}
+.node:hover .ring,.node:focus-visible .ring{stroke:white;stroke-width:2.4}
+.node:hover text,.node:focus-visible text{fill:white}
+.map text,.plot text{font-family:inherit;paint-order:stroke;stroke:#0a1924;stroke-width:6px;stroke-linejoin:round}
+.note{font-size:14px;color:var(--faint)}
+.footnote{justify-content:space-between;gap:16px;margin:10px 0 clamp(15px,2.6vh,36px);font-size:14px;color:var(--sub)}
+.footnote span,.footnote button{display:inline-flex;align-items:center;gap:8px}
+.footnote button{color:var(--sub);border-bottom:1px solid #507080}
+.footnote button:hover{color:var(--teal)}
+footer{min-height:clamp(68px,9svh,92px);border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
+.pager{gap:12px}.pager button{border:1px solid #344b5a;border-radius:7px;padding:9px 22px;font-size:15px}
+.pager button:last-child{color:#06241f;background:var(--teal);border-color:var(--teal);font-weight:600}
+.pager button:last-child:hover{background:#96f8e3}
+.pager button:disabled{opacity:.4;cursor:default;color:var(--sub)}
+.crumb{gap:20px}.steps{display:flex;gap:6px}.steps button{height:32px;width:clamp(20px,3vw,60px)}
+.steps button:before{content:"";height:3px;border-radius:5px;background:#2b4151;width:100%}
+.steps button.past:before{background:#278b81}.steps button.on:before,.steps button:hover:before{background:var(--teal)}
+.crumb b{font-size:18px;color:white}.crumb .mono{color:var(--faint);letter-spacing:.06em}
+kbd{font:13px ui-monospace,monospace;border:1px solid #385062;border-radius:4px;padding:2px 6px;margin-right:4px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(500px,100%);max-height:100dvh;height:100dvh;max-width:none;margin:0;border:none;border-left:1px solid #344d5c;background:#0d1d29;color:var(--fg);padding:0;box-shadow:-16px 0 80px #0003}
+#drawer::backdrop{background:#020913aa;backdrop-filter:blur(4px)}
+#drawer[open]{animation:arrive .25s ease-out}
+@keyframes arrive{from{transform:translateX(45px);opacity:.4}}
+#drawer .row{background:#0d1d29;position:sticky;top:0;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line)}
+#close{width:40px;height:40px;border-radius:50%;background:#ffffff0c}
+#detail{padding:30px 32px 55px;overflow-wrap:anywhere}
+#detail h2{font-size:32px;margin-bottom:18px}
+#detail p{color:#c2d0da;line-height:1.85;margin:12px 0 20px;font-size:17px}
+#detail h3,.caption{font-size:15px;color:var(--teal);letter-spacing:.07em;margin-top:28px}
+#detail .tabs{border:0;background:none;padding:0;margin:0 0 15px}
+#detail .tabs button{font-size:14px;padding:6px 12px}
+.ref{padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--sub);line-height:1.65}
+.ref a,.ref strong{color:white;text-underline-offset:4px;text-decoration-color:#4d7d82}
+.ref a:hover{color:var(--teal)}.ref small{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}
+#detail .forward{margin-top:20px;color:var(--teal);border-bottom:1px solid}
+body:has(dialog[open]){overflow:hidden}
+.split{display:grid;grid-template-columns:1.28fr 1fr;gap:6vw;align-items:center;margin:clamp(30px,5svh,70px) 0}
+.split.even{grid-template-columns:1fr 1fr}
+.split h2,.call h2,.cases h2{font-size:clamp(23px,2.1vw,39px);margin:9px 0 16px}
+.split p,.call p,.cases p,.trail p,.compare p{font-size:clamp(16px,1.25vw,23px);line-height:1.8;color:#bdd0dc;text-wrap:pretty}
+.split p+p{margin-top:12px}
+.em,.accent{color:var(--teal)}.amber{color:var(--gold)}
+strong{color:white;font-weight:600}
+.trace{border-left:1px solid #344a5a;padding-left:clamp(20px,3vw,64px)}
+.small{font-size:14px;color:var(--sub)}
+.plot{position:relative;isolation:isolate}.plot>svg{width:100%;height:auto;max-height:48svh}
+.list>div{border-bottom:1px solid var(--line);padding:clamp(12px,2vh,24px) 0;display:grid;grid-template-columns:2.3em 1fr;column-gap:14px}
+.list>div:last-child{border:none}
+.list svg{color:var(--teal);margin-top:4px}.list h3,.trail h3,.compare h3{font-size:clamp(19px,1.55vw,28px);font-weight:600;margin-bottom:4px}
+.big{font:500 clamp(42px,5.1vw,100px)/1.2 Georgia,serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.big small{font:500 18px/1.3 -apple-system,"PingFang SC",sans-serif;letter-spacing:0;margin-left:10px}
+.calc{margin:22px 0 10px}.calc .row,.meter .row{justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--teal);padding:0;height:30px;margin:12px 0;cursor:pointer}
+.film{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}
+.film span{width:40px;height:33px;display:grid;place-items:center;color:#8ca6b8;border:1px dashed #4b6475;border-radius:4px}
+.film .keep{color:var(--teal);background:#52edcf16;border:1px solid #51ebcc88}
+.band{padding:18px 0 0;border-top:1px solid var(--line);font-size:clamp(16px,1.35vw,23px);line-height:1.75;color:#d1e4ee;margin-bottom:16px}
+.band b{font-weight:600;color:var(--teal);margin-right:1em}
+.meter{margin:20px 0}
+.bar{border-radius:4px;overflow:hidden;display:flex;height:clamp(30px,5.6vh,68px);gap:3px;margin:12px 0}
+.bar span{background:var(--c);display:block;animation:unfold .4s ease-out;transform-origin:left}
+@keyframes unfold{from{transform:scaleX(0)}}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px;margin:24px 0 0}
+.legend .row{justify-content:space-between;gap:10px;color:var(--sub);font-size:16px}
+.legend b{color:white}.key{gap:8px}.mini{font-size:14px;line-height:1.6;color:var(--faint)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:clamp(28px,5vh,70px) 0}
+.cases>section{border-top:1px solid #3a5566;padding-top:23px;position:relative}
+.cases .big{margin:14px 0 8px}.cases .mini{margin-top:13px}
+.cases .mono{font-size:14px;letter-spacing:.055em}
+.trail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4%;margin:5vh 0}
+.trail:before{content:"";position:absolute;top:32px;left:2%;width:79%;height:1px;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:-1}
+.orb{height:65px;width:65px;display:grid;place-items:center;border-radius:50%;background:#102e38;color:var(--teal);border:1px solid #398d87;box-shadow:0 0 0 8px #0f2530;margin-bottom:22px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:2vh 0}
+.compare>section{border-top:1px solid var(--line);padding-top:20px}
+.compare h3{margin:10px 0}
+.mobile{display:none}
+main.enter{animation:fade .35s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}}
+@media(min-width:1700px){nav button,.tabs button,.footnote,.tools,.pager button{font-size:18px}.brand{font-size:22px}.map{height:clamp(550px,calc(100svh - 420px),860px)}}
+@media(max-height:800px) and (min-width:1000px){
+header{min-height:60px}footer{min-height:62px}main{padding-top:22px}.map{height:clamp(340px,calc(100svh - 316px),500px)}.footnote{margin:4px 0 12px}.kicker{margin-bottom:8px}.lead{margin-top:6px}.split{margin:20px 0}.list>div{padding:11px 0}.stage{margin-top:5px}}
+@media(max-width:1180px){:root{--pad:3.8vw}.tabs button{font-size:14px;padding:6px 8px}.brand{font-size:16px}.tools{gap:12px}.hint{display:none}.headline{gap:12px}.split{gap:4vw}nav{gap:15px}nav button{font-size:14px}}
+@media(max-width:990px){header{flex-wrap:wrap;padding-top:12px;gap:5px}.tools{order:1}nav{order:2;flex:0 0 100%;justify-content:space-between;height:46px;overflow:auto;scrollbar-width:none}.map{height:auto;min-height:320px}.tabs{margin-top:6px}.split,.split.even{gap:3vw}.legend{gap:10px 18px}.legend .row{font-size:14px}.trace{padding-left:18px}.stage{margin-block:12px}.trail{gap:3%}.cases{gap:3%}}
+@media(max-width:760px){
+:root{--pad:5vw}header{padding-top:10px;gap:5px}.tools{font-size:14px}#expand{padding:5px 9px}.brand{font-size:16px;gap:6px}.brand svg{width:25px}.kicker{font-size:12px}
+main{padding-top:24px}h1{font-size:clamp(25px,6.65vw,38px)}.lead{font-size:16px;margin-top:10px}nav{gap:20px}nav button{font-size:15px}
+.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{flex:1;padding:7px 6px;gap:6px}.tabs .key i{width:7px;height:7px}
+.headline{display:block}.headline>.tabs{margin-top:16px}.stage{margin:8px -3vw}.map{min-height:0;padding:0;max-height:730px}
+.footnote{font-size:13px;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.crumb{gap:9px}.steps{gap:3px}.steps button{width:13px}.pager{gap:6px}.pager button{font-size:14px;padding:7px 12px}
+footer{position:sticky;bottom:0;min-height:64px;margin:0;padding:8px var(--pad);z-index:2;background:#08131df7;gap:6px}
+.split,.split.even,.cases,.compare,.trail{display:block;margin:22px 0}.split>section+section,.cases>section+section,.compare>section+section{margin-top:24px}.trace{padding:23px 0 0;border-left:0;border-top:1px solid var(--line)}
+.trail:before{width:1px;height:86%;top:8px;left:23px}.trail>section{position:relative;padding-left:70px;margin-bottom:24px}.orb{position:absolute;left:0;top:1px;width:46px;height:46px}.orb svg{width:22px}.plot>svg{max-height:none}
+.legend{gap:12px}.legend .row{align-items:start;flex-direction:column;gap:1px}.band{font-size:16px}.band b{display:block;margin-bottom:6px}.compare{padding:0}.mobile{display:inline}.desktop{display:none}
+}
+@media(max-width:360px){.steps{display:none}.tools{gap:8px}.tabs button{font-size:13px;padding-inline:3px}.brand{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Editorial typography and the two-column opening spread */
+:root{
+ color-scheme:light;
+ --bg:#fcfbf8;--fg:#191f25;--sub:#424e57;--faint:#565f68;--line:#d1d4d3;
+ --teal:#a62b1c;--gold:#a62b1c;--blue:#365c83;--purple:#6c527e;
+ --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif;
+}
+body{line-break:strict;overflow-wrap:break-word}
+header{border-bottom:2px solid var(--fg)}
+.brand{font-family:var(--serif);letter-spacing:.035em;font-size:clamp(17px,1.43vw,26px);font-weight:700}
+.brand:before{content:"";width:7px;height:1.05em;background:var(--teal)}
+nav{gap:clamp(12px,1.65vw,32px)}
+nav button{font-size:clamp(14px,1.08vw,19px)}
+nav button[aria-current=true]:after{height:4px;bottom:-2px}
+#expand,.pager button{border-color:#adb3b3;border-radius:2px}
+.pager button:last-child{border-color:var(--fg);background:var(--fg);color:white}
+.pager button:last-child:hover{background:var(--teal);border-color:var(--teal)}
+.steps button:before{background:#d6d7d5;height:2px}
+.steps button.past:before{background:#a6abad}
+.steps button.on:before{height:4px}
+.crumb .mono,.crumb b{color:var(--fg)}
+kbd{border-color:#a6abad;border-radius:2px}
+.tabs,#detail .tabs{gap:2px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:0;border-radius:0}
+.tabs button,.tabs button[aria-pressed=true],.tabs button:hover{
+  background:transparent;color:var(--sub);border-radius:0;border-bottom:3px solid transparent
+}
+.tabs button[aria-pressed=true],.tabs button:hover{border-color:var(--teal);color:var(--teal)}
+.tabs button[aria-pressed=true]{font-weight:bold}
+h1{font-size:clamp(30px,3vw,56px);line-height:1.33}
+h2{font-weight:650}
+.lead,.split p,.compare p,.trail p,.band,.ref,#detail p,.legend .row{color:#35434c}
+.footnote,.mini,.note{font-size:clamp(14px,1.05vw,18px);line-height:1.65}
+.footnote button{border-color:#87918e}
+.mono,.eyebrow{font-weight:600;line-height:1.5;letter-spacing:.025em}
+.mono{font-family:inherit;font-size:16px}
+strong,.legend b,.ref a,.ref strong{color:var(--fg)}
+.trace{border-color:var(--line)}
+.band{line-height:1.7;margin-bottom:10px}
+.stage{background:none;isolation:auto}
+.map text{stroke:var(--bg);stroke-width:6px}
+.node:hover text,.node:focus-visible text{fill:var(--teal)}
+.node:hover .ring,.node:focus-visible .ring{stroke:var(--teal);stroke-width:3}
+.orb{border:1px solid #aab9bb;box-shadow:0 0 0 8px var(--bg);background:var(--bg)}
+.trail:before{background:#9badb1}
+.film span{border-color:#b0b9b8;color:#536566}
+.film .keep{background:#f9e5dc;border-color:var(--teal)}
+#drawer,#drawer .row{background:var(--bg);border-color:var(--line)}
+#drawer::backdrop{background:#1d273464;backdrop-filter:none}
+#close{background:#ededeb}
+.ref a{color:#1a4d66}
+#detail p{font-size:18px}
+sup{color:var(--teal);font:500 .78em Georgia,serif;padding-left:.25em}
+.opening{
+ display:grid;grid-template-columns:1.06fr 1fr;gap:6vw;align-items:center;
+ padding-block:clamp(16px,4.4vh,84px) clamp(25px,6vh,90px)
+}
+.date{font-size:clamp(14px,1.08vw,20px);color:#55616b;margin-bottom:clamp(15px,3vh,48px)}
+.opening h1{font-size:clamp(38px,4.25vw,78px);letter-spacing:-.025em;line-height:1.32}
+.opening h1 span{color:var(--teal)}
+.deck,.explain{line-height:1.8;max-width:30em;text-wrap:pretty}
+.deck{font-size:clamp(19px,1.56vw,29px);margin:1.1em 0 .7em;font-weight:550}
+.explain,.finding p,.evidence p,.summary p{font-size:clamp(17px,1.3vw,24px);line-height:1.8;color:#35434c}
+.data{padding-top:12px;border-top:1px solid #727e83}
+.data figcaption{font-size:clamp(17px,1.36vw,24px);font-weight:600}
+.score{display:flex;align-items:baseline;gap:1em;flex-wrap:wrap;margin:12px 0 20px;color:#485866;font-size:clamp(16px,1.3vw,22px)}
+.score strong{color:var(--teal);font:normal clamp(62px,6.7vw,135px)/1 Georgia,serif;letter-spacing:-.045em}
+.score small{font-size:.54em;margin-left:3px}
+.matrix{display:grid;grid-template-columns:repeat(77,1fr);gap:clamp(1px,.12vw,3px);height:clamp(152px,21vh,320px);grid-template-rows:repeat(23,1fr);grid-auto-flow:column}
+.matrix b,.legendline b{background:#b53522}
+.matrix i,.legendline i{background:#cdd2d3}
+.legendline{display:flex;gap:20px;font-size:14px;margin:12px 0 16px}
+.legendline i,.legendline b{display:inline-block;width:9px;height:12px;margin-right:7px}
+.summary{padding:22px 0;display:grid;grid-template-columns:auto 1fr 1fr;gap:4vw;border-top:1px solid #81898a}
+.summary h2{font-size:clamp(20px,1.7vw,33px);margin-top:3px}
+.summary button{display:block;font-size:.9em;color:var(--teal);border-bottom:1px solid;margin-top:8px}
+.finding h2,.endings h2,.evidence h2{font-size:clamp(23px,1.85vw,36px);margin:12px 0}
+.finding p+p{margin-top:12px}
+.endings{margin:2vh 0}
+.endings section{padding:14px 0 16px}
+.endings .mono{font-weight:500}
+.content>.finding{padding:18px 0 28px;border-top:1px solid var(--line)}
+.evidence{margin:clamp(20px,4vh,60px) 0}
+.evidence>div{display:grid;grid-template-columns:21% 1fr;gap:3%;border-top:1px solid var(--line);padding:clamp(12px,2.2vh,40px) 0}
+.evidence h2{margin:3px 0}
+.evidence p{max-width:52em}
+@media (max-height:820px) and (min-width:1000px){
+ .opening{padding:8px 0 22px}
+ .matrix{height:18vh}
+ .date{margin-bottom:14px}
+ .deck{margin:15px 0 10px}
+ .summary{padding:13px 0 16px}
+ .legendline{margin:10px 0}
+ .evidence{margin-block:18px}
+ .evidence>div{padding:14px 0}
+ .map{height:clamp(335px,calc(100svh - 300px),520px)}
+}
+@media(max-width:1200px){.shell header{flex-wrap:wrap;padding-top:12px;gap:6px}.tools{order:1}nav{order:2;flex:0 0 100%;justify-content:space-between;height:46px;overflow:auto;scrollbar-width:none}.opening{gap:4vw}.headline{align-items:start}}
+@media(max-width:760px){
+ .brand{font-size:16px;gap:7px}
+ .opening,.summary,.evidence>div{display:block}
+ .opening{padding:0 0 24px}
+ .opening h1{font-size:clamp(33px,8.8vw,60px)}
+ .deck{font-size:19px}
+ .data{margin-top:28px}
+ .matrix{height:35vw;gap:1px}
+ .summary p,.summary h2{margin-bottom:16px}
+ .summary{padding-bottom:0}
+ .footnote{flex-wrap:wrap}
+ footer{background:var(--bg)}
+ .pager button{padding-inline:10px}
+ .steps{display:none}
+ .endings{margin:16px 0}
+ .endings section+section{margin-top:0}
+ .evidence h2{margin-bottom:10px}
+ .tabs button{white-space:normal}
+ .trail:before{height:80%}
+}
+@media(max-width:470px){.brand{font-size:15px;letter-spacing:0}.tools{font-size:14px;gap:8px}#refs svg,#expand svg{display:none}.tools #expand{border:none;padding:0}.legendline{gap:12px}}
+@media print{header,footer,.tabs,.footnote button,.summary button{display:none}.shell{min-height:0}main{padding:0}.matrix{print-color-adjust:exact}}
+
+
+.content{min-width:0}
+header nav{min-width:0}
+.stage{grid-template-columns:minmax(0,1fr)}
+.data{min-width:0}
+.matrix i,.matrix b{min-width:0}
+@media(min-width:1201px) and (max-width:1440px){
+ nav{gap:1.25vw}
+ .tools{gap:12px}
+}
+@media(max-width:760px){
+ .headline h1{font-size:clamp(26px,6.65vw,38px)}
+ .opening h1{word-break:keep-all}
+ .tabs button{font-size:14px}
+}
+@media(min-width:1000px) and (max-height:840px){
+ .split p,.evidence p,.finding p,.compare p,.trail p,.summary p,.explain{font-size:clamp(16px,1.23vw,19px)}
+ .band{margin-bottom:5px;padding-top:12px}
+ .trail{margin:3vh 0}
+}
+
+nav{gap:clamp(12px,1.4vw,32px)}
+.perspectives{margin:3vh 0}
+.perspectives>div{display:grid;grid-template-columns:16fr 40fr 44fr;gap:3%;border-top:1px solid var(--line);padding:clamp(14px,2.5vh,30px) 0}
+.perspectives .perspectiveHead{padding:8px 0;border:none}
+.perspectiveHead strong{color:var(--teal)}
+.perspectives h2{font-size:clamp(20px,1.6vw,32px)}
+.perspectives p,.perspectiveHead,.tagInsight{font-size:clamp(16px,1.28vw,23px);line-height:1.75}
+.perspectives p b{display:none}
+.genreLayout{display:grid;grid-template-columns:36% 1fr;gap:6%;align-items:start;margin:clamp(20px,3.4vh,40px) 0}
+.tagSettings .tabs{width:100%;justify-content:flex-start;margin:0 0 9px}
+.tagSettings .tabs button{font-size:clamp(15px,1.2vw,23px);padding:8px 10px}
+.tagSettings h2{margin:24px 0 8px;font-size:clamp(24px,2.3vw,39px)}
+.tagInsight{margin:20px 0;font-weight:550}
+.tagSettings .under{margin-top:18px}
+.under{color:var(--teal);border-bottom:1px solid currentColor;font-size:16px}
+.tagHeader,.tagLine{display:grid;grid-template-columns:1fr minmax(85px,20%) minmax(98px,22%);align-items:center;border-bottom:1px solid var(--line);text-align:right;font-size:clamp(16px,1.23vw,23px);font-variant-numeric:tabular-nums;min-height:clamp(34px,4.65vh,60px)}
+.tagHeader{border-color:var(--fg);font-size:clamp(14px,1.05vw,19px);color:var(--sub)}
+.tagLine div,.tagHeader strong{text-align:left}
+.tagLine div{position:relative;padding:1px 7px}
+.tagLine span{position:relative}
+.tagLine i{position:absolute;left:0;inset-block:0;background:#b4dcd680;border-left:2px solid #287166}
+.tagBottom{display:flex;justify-content:space-between;color:var(--sub);font-size:14px;margin:12px 0}
+@media(max-width:1310px){
+ header{flex-wrap:wrap;padding-top:10px;gap:5px}
+ .tools{order:1}nav{order:2;flex:0 0 100%;justify-content:space-between;height:44px;overflow:auto;scrollbar-width:none}
+}
+@media(max-width:960px){.genreLayout{grid-template-columns:39% 1fr;gap:4%}.tagSettings .tabs button{padding:7px 5px}}
+@media(max-width:760px){
+ .perspectives>div,.genreLayout{display:block}
+ .perspectives .perspectiveHead{display:none}
+ .perspectives p b{display:block;color:var(--teal);margin-top:10px}
+ .tagSettings .under{margin-bottom:18px}
+ .tagSettings h2{margin-top:14px}.tagInsight{margin:10px 0}
+ .tagLine,.tagHeader{grid-template-columns:1fr 76px 85px}
+ nav{gap:20px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><button class="brand" aria-label="返回首页" onclick="go(0)">AI 短剧的全球生产与消费</button>
+<nav aria-label="章节"></nav><div class="tools"><button id="refs" onclick="sources(true)"></button><button id="expand" onclick="expand()"></button></div></header>
+<main id="page"></main>
+<footer><div class="crumb"><span class="mono" id="count"></span><div class="steps"></div></div><span class="note hint"><kbd>←</kbd><kbd>→</kbd> 切换章节</span><div class="pager"><button id="prev" onclick="go(current-1)">上一页</button><button id="next" onclick="go((current+1)%pages.length)">下一页</button></div></footer>
+</div>
+<dialog id="drawer" aria-labelledby="dialogtitle"><div class="row"><span class="eyebrow" id="eyeline"></span><button id="close" aria-label="关闭" onclick="drawer.close()"></button></div><div id="detail"></div></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),drawer=$('#drawer'),detail=$('#detail');
+const icons={
+book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
+expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',shrink:'M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6',
+close:'M5 5l14 14M19 5 5 19',cursor:'M4 3l6 18 3-8 8-3Z',
+ip:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1',
+model:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+studio:'M2 10h20v10H2zM2 10l-1-4 19-4 1 4zM7 5l4 3m3-4 4 3M9 10l-3 4m9-4-3 4m9-4-3 4M2 14h20',
+dist:'M12 2 1 8l11 6 11-6zM2 12l10 6 10-6M2 16l10 6 10-6',
+local:'M2 5h12M8 2v3m4 0q-1 9-10 13m2-10q2 5 7 8m1 5 5-13 5 13m-8-4h6',
+platform:'M2 4h20v14H2zM8 22h8m-4-4v4M10 8v6l5-3Z',
+viewer:'M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 7',
+gov:'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6Z M8 12l3 3 5-6',
+ads:'M3 9h5l12-6v18L8 15H3zM7 15l2 6h4l-2-5m-3-7v6',
+check:'M4 12l5 5 11-11',eye:'M1 12q11-17 22 0-11 17-22 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+chat:'M3 3h18v14H9l-6 5zM7 8h10M7 12h6',money:'M3 5h18v14H3zM9 8l3 4 3-4m-6 5h6m-3-1v4',
+pen:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM14 6l4 4',
+link:'M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3'
+};
+const icon=(i,size=19)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
+const colors=['#273742','#175b67','#a52e1d','#2451a0','#744480'];
+const labels=['全景','作品','资金','反馈','监管'];
+const pages=[
+ ['产业全景','network','一部 AI 短剧如何走到观众面前？','从故事授权、模型生成到发行与观看，沿图追踪作品、资金和信息。平台可能同时供给工具、出资制作、安排推荐，并参与分账。',[2,3,4,5,6,10,11,14,15,17,18,25,26,27,28]],
+ ['研究视角','start','学界与业界怎样解释这条产业链？','行业资料记录交易、成本和流量，学术研究追问谁能决定内容、谁承担风险，以及观众怎样理解作品。',[1,2,3,7,8,9,14,17,18,24,25,26,27,28,29]],
+ ['生产','production','从剧本到成片，谁出资，谁做主？','网文平台、编剧和版权方提供故事。创作团队把剧本拆成分镜和镜头，用模型生成素材，再由人选择、修正和剪辑。',[1,2,4,6,14,15,16,24,25,26,27,28,32]],
+ ['收益','finance','钱从哪里来，又由谁承担风险？','观众可以按集付费，广告主也可以为观看机会买单。下面两部 2024 年实拍短剧展示了制片方与平台如何安排合同。',[3,14,24,25,26,29]],
+ ['分发','visibility','从发行到观看，作品要经过哪些入口？','发行方把剧集送进片库，也会把片段投向信息流。独立 App、小程序和视频平台各自记录了这条路径的一部分。',[7,8,10,11,12,13,24,27]],
+ ['题材分布','genres','平台上有哪些故事？','2026 年上半年，DataEye 分别统计抖音原生新剧和红果上榜新剧。同一部剧可有多个标签，各项占比不能相加。两平台的样本范围不同。',[7]],
+ ['跨境','global','走向海外的有成片、故事和生产工具','同一个故事可能换平台、换语言，也可能由当地团队重新制作。每种路径都需要分别核实版权、团队和观众所在地。',[1,5,6,19,20,21,24,28,30]],
+ ['反馈','feedback','观众行为如何影响下一次制作？','播放、付费和评论沿不同路径回到团队。现有研究记录了推广调整与剧情修改，续订决策还需要项目资料。',[3,9,17,18,28]],
+ ['文化消费','audience','观众如何理解自己追的剧？','把短剧当作文化产品，可以问它描绘了怎样的亲密关系、家庭责任、成功路径和社会秩序。回答时需要把剧情与观众自己的解释放在一起。',[7,9,17,24,31]],
+ ['下一步','research','下一步，跟踪同一批作品从生产到消费','从不同题材和制作方式中选样，追踪作品如何上线、被谁看见、得到什么反馈，再考察其中呈现的时代观念。',[7,8,9,10,12,13,14,17,22,23,27,30,31]]
+];
+
+const actors={
+ip:['作者与权利人','谁可以改编故事？','作者、网文平台或其他权利人可能掌握原作授权。取得原作、修改剧本和再次发行，涉及不同的决定权。','当一部作品换角色、换场景或改成另一种语言时，制作团队是否仍有权使用原故事？',[14,5,28],1],
+model:['模型与算力','谁承担反复生成的成本？','模型供应商提供生成服务，云服务商提供计算资源。制片方购买服务，费用可能随分辨率、时长和生成次数变化。','记录每个成片镜头试了几次，再加上人工审看和修正时间，才能估算每分钟成片的成本。',[4,6,15,16,25,32],1],
+studio:['委制与制作','谁给预算，谁有最终决定权？','委制方确定项目和预算，编剧、导演、美术与剪辑人员把故事做成剧集。图中将这组合作关系画在同一节点，实际权利由合同分配。','Liu 记录的一种安排中，平台提供剧本、承担制作费并拥有成片版权，承制团队对后续开发的控制有限。',[3,14,16,25,26],1],
+dist:['发行与投流','谁为观众的第一次点击付费？','发行商选择平台、组织宣传素材，也可能经由媒介采购方购买流量。某个剪辑版本带来的购买更多，团队就可能增加它的投放。','统计发行商时，必须区分出品、承制、发行和最终所有权。控制曝光与拥有版权可能分属不同主体。',[3,7,14,26,29],2],
+platform:['短剧与视频平台','谁能安排展示位置？','短剧 App、小程序和长短视频平台都能触达观众。平台通过片库、推荐流、搜索和榜单分配曝光。它还可能出资委制、参与分账，选择向制作团队开放哪些数据。','快手旗下的可灵 AI 与快手星芒短剧合作推出《新世界加载中》。模型、制作和分发可以出现在同一个企业集团内。',[2,8,10,14,27],4],
+viewer:['观众','观看、付费和认同有何区别？','观众会点击、停留、离开、付费或发表评论。每种行为对应不同选择。没有评论的观众同样构成了观看人群。','Hu 和 Li 发现，观众可以享受逆袭幻想，同时对故事里的成功路径持怀疑态度。判断观众的价值观还需要访谈。',[9,17],5],
+local:['本地化团队','一部剧换了语言，也换了结局吗？','当地编剧、译者和配音团队可以翻译、重剪或重新生成场景。制作工具本身也能跨境流动，由当地团队独立完成作品。','比较有明确来源联系的版本，核对相同场景中谁掌握权力、谁受到不公待遇，以及矛盾最后如何解决。',[5,6,19,30],3],
+ads:['广告主','谁为免费观看付费？','广告主购买展示机会。部分短剧通过片头广告、商业植入和电商转化获得收入，平台与制片方再依据合同结算。','广告主投入的广告费，与发行方为吸引观众购买流量的推广费，方向和用途都不同。',[3],2],
+gov:['监管部门','监管如何进入产业链？','中国的微短剧分类管理涉及备案与许可。AI 内容标识关系到公众看到的提示。推荐和搜索要求则直接涉及平台如何展示作品。','2026 年 12 月的专项治理要求涉及逆袭等题材。要区分标签调整、排名变化与实际内容变化，需要独立编码故事。',[10,11,12,13],4]
+};
+const graphNotes=['首轮综述 · 点选角色查看案例，切换图层追踪不同关系。','作者提供授权，模型支持制作，成片经发行与本地化触达观众。','平台可以向制片方保底或分账，发行方也可能向平台购买曝光。','观看记录经平台筛选后返回团队，评论还可以直接进入创作。','中国的备案许可、标识与推荐要求分别作用于制作和平台。'];
+let current=0,layer=0,mode=0;
+const compact=matchMedia('(max-width:760px)');
+const tabBar=(options,sel,fn,keys=false)=>'<div class="tabs" role="group" aria-label="切换视图">'+options.map((v,i)=>'<button class="key" aria-pressed="'+(i===sel)+'" onclick="'+fn+'('+i+')">'+(i&&keys?'<i style="--c:'+colors[i]+'"></i>':'')+v+'</button>').join('')+'</div>';
+const pDesktop={ip:[86,91,34],model:[86,306,34],studio:[347,202,49],dist:[604,202,46],platform:[877,202,49],viewer:[1143,202,44],local:[604,355,29],ads:[1066,354,28],gov:[604,46,28]};
+const pMobile={ip:[68,47,22],model:[302,47,22],studio:[185,149,27],dist:[74,282,25],platform:[185,424,27],viewer:[185,585,26],local:[293,282,21],ads:[306,512,19],gov:[48,423,20]};
+// Coordinates for each route are separated from the roles, so mobile keeps the same connections.
+const flows=[
+['ip','studio',1,'改编授权','M121 91 C226 91 212 185 297 185',207,117,'M79 65 Q79 149 156 149',97,121],
+['model','studio',1,'生成服务','M121 306 C225 306 214 222 297 222',206,285,'M291 65 Q291 149 214 149',268,121],
+['studio','dist',1,'成片','M397 202 H557',478,179,'M161 164 Q74 180 74 256',99,201],
+['dist','platform',1,'原版上线','M651 202 H827',738,179,'M74 308 Q74 424 157 424',91,381],
+['platform','viewer',1,'推荐与播放','M927 202 H1098',1012,179,'M185 452 V558',185,514],
+['dist','local',1,'委托改编','M604 249 V325',548,304,'M100 282 H271',185,269],
+['local','platform',1,'本地版本','M634 355 Q754 355 843 239',759,337,'M293 305 Q293 424 213 424',276,379],
+['studio','ip',2,'授权费','M325 157 Q290 30 114 69',228,45,'M162 134 Q119 48 91 48',147,62],
+['viewer','platform',2,'付费','M1111 233 Q1007 313 918 232',1014,285,'M161 569 Q88 507 158 438',114,510],
+['ads','platform',2,'广告费','M1037 354 Q934 354 905 244',922,366,'M294 496 Q265 457 207 444',268,473],
+['platform','studio',2,'保底与分成','M854 246 C779 480 427 480 368 248',436,392,'M160 411 C-21 347 10 133 157 143',54,226],
+['studio','model',2,'服务费','M327 248 Q257 388 119 319',235,355,'M211 154 Q370 172 323 59',296,170],
+['dist','platform',2,'购买流量','M641 231 Q711 299 837 232',737,287,'M87 304 Q160 352 181 396',138,353],
+['platform','studio',3,'表现数据','M836 175 C762 98 464 98 389 175',704,104,'M210 413 C271 375 254 213 213 154',243,227],
+['viewer','studio',3,'评论与需求','M1166 164 C1285 21 856 3 680 14 S362 2 339 153',964,20,'M211 593 C398 594 411 142 214 142',316,361],
+['viewer','platform',3,'观看记录','M1112 170 Q1003 83 911 166',1013,112,'M207 570 Q287 511 209 440',248,532],
+['gov','studio',4,'制作规范','M575 46 Q411 29 361 154',464,62,'M35 407 C-5 232 25 139 157 139',57,212],
+['gov','platform',4,'审核与推荐','M633 46 Q819 27 865 154',760,51,'M69 423 H157',111,411]
+];
+function drawMap(){
+ const mobile=compact.matches;
+ const points=mobile?pMobile:pDesktop;
+ const visible=flows.filter(flow=>layer===0||flow[2]===layer);
+ const active=new Set();
+ const lines=[],captions=[],nodes=[];
+ const markers=colors.map((color,i)=>`
+   <marker id="tip${i}" orient="auto" markerWidth="6" markerHeight="6" refX="6" refY="3">
+     <path d="M0 0L6 3L0 6L1 3Z" fill="${color}"/>
+   </marker>`).join('');
+ for(const [from,to,type,title,widePath,x,y,narrowPath,mx,my] of visible){
+   active.add(from);
+   active.add(to);
+   const color=colors[type];
+   const dash=['','','','6 5','2 4'][type];
+   lines.push(`<path d="${mobile?narrowPath:widePath}" fill="none" stroke="${color}" stroke-width="${mobile?1.55:type===1?2.6:1.85}" stroke-dasharray="${dash||'none'}" marker-end="url(#tip${type})"/>`);
+   if(layer||(!mobile&&type!==4)){
+     captions.push(`<text x="${mobile?mx:x}" y="${mobile?my:y}" font-size="${mobile?13:17}" fill="${color}" text-anchor="middle">${title}</text>`);
+   }
+ }
+ for(const [id,[x,y,r]] of Object.entries(points)){
+    const label=actors[id][0];
+    const shade=active.has(id)?'#192931':'#697879';
+    const large=r>=(mobile?25:40);
+    const scale=r*.038;
+    nodes.push(`
+      <g class="node" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${label}，查看详情" onclick="actor('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();actor('${id}')}">
+        <circle class="ring" r="${r}" fill="${large&&active.has(id)?shade:'#fcfbf8'}" stroke="${shade}" stroke-width="1.6"/>
+        <g transform="scale(${scale}) translate(-12 -12)" fill="none" stroke="${large&&active.has(id)?'#fcfbf8':shade}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${icons[id]}"/>
+        </g>
+        <text text-anchor="middle" y="${r+(mobile?17:25)}" fill="${shade}" font-weight="600" font-size="${mobile?14:large?21:19}">${label}</text>
+      </g>`)
+ }
+ $('.stage').innerHTML=`<svg class="map" viewBox="0 0 ${mobile?'370 640':'1230 440'}" role="group" aria-label="AI 短剧产业图谱，${labels[layer]}"><defs>${markers}</defs>${lines.join('')}${nodes.join('')}${captions.join('')}</svg>`;
+ $('#mapnote').textContent=graphNotes[layer];
+}
+function activate(i){layer=i;document.querySelectorAll('.headline .tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));drawMap()}
+function actor(id){
+ const [name,q,a,b,ids,chapter]=actors[id];
+ const page=[0,2,3,6,4,8][chapter];
+ show('产业角色 · '+name,'<h2 id="dialogtitle">'+q+'</h2><p>'+a+'</p><p>'+b+'</p><button class="forward" onclick="drawer.close();go('+page+')">查看「'+pages[page][0]+'」章节</button><h3>相关资料</h3>'+refList(ids))
+}
+
+const list=items=>'<div class="list">'+items.map(([i,t,s])=>'<div>'+icon(i,28)+'<section><h3>'+t+'</h3><p>'+s+'</p></section></div>').join('')+'</div>';
+const call=(title,body)=>'<div class="band"><b>'+title+'</b>'+body+'</div>';
+function production(){
+ return '<div class="split even"><section>'+list([
+ ['ip','从故事到剧本','故事来自网文、影视与游戏 IP 或原创剧本。Liu 的委制访谈显示，平台提供剧本并出资时，可能同时拥有成片版权。[14,27]'],
+ ['model','谁提供工具？','阅文同时经营网文、漫剧助手与起点剧场。其 2026 年上半年短剧和 AI 漫剧合计收入超 4.3 亿元，未单列 AI 漫剧收入。[28]'],
+ ['studio','谁来把关？','江西的现场报道记录了创作者逐帧审看。一项预印本的技术评估发现，分镜和关键帧的偏差可能一路延续到成片。[4,32]']
+ ])+'</section><section class="trace"><div class="mono">计费示例 · Seedance 2.0</div><h2>一个入选镜头，要生成几次？</h2><p>参考视频 5 秒，输出 7 秒，1080p。按火山引擎文档中的特定配置，每次独立生成需 36.48 元。</p><div class="calc"><div class="row"><label for="tries">生成次数</label><output id="attempts" for="tries"></output></div><input id="tries" type="range" min="1" max="10" value="3" oninput="cost()"><div class="film" aria-hidden="true"></div><div id="price" class="big em" aria-live="polite"></div></div><div class="mini">只保留一个镜头。未计人工、其他素材与剪辑成本。</div></section></div>'+call('创作劳动','生成费还需加上选片与修正的工时。Tang 的 607 份问卷与 10 次访谈显示，创作者在意构思效率，也在意能保留多少创作自主权。[16]')
+}
+function cost(){
+ let n=+$('#tries').value;$('#attempts').textContent=n+' 次，采用 1 次';
+ $('.film').innerHTML=Array.from({length:n},(_,i)=>'<span class="'+(i===n-1?'keep':'')+'">'+icon(i===n-1?'check':'close',16)+'</span>').join('');
+ $('#price').innerHTML=(n*36.48).toFixed(2)+'<small>元 / 入选镜头</small>';
+}
+function finance(){
+ const opt=mode===1,vals=opt?[60,11]:[140,30,16.8,23.2],names=opt?['平台保底','预算差额']:['购买流量','拍摄制作','其他扣费','制片方利润'],col=opt?[1,3]:[2,3,4,1];
+ return '<div class="split"><section><div class="mono">'+(opt?'独家网络播映权 · 制作预算':'按集付费与打包购买 · 观众支付')+'</div><div class="big" style="margin:12px 0">'+(opt?71:210)+'<small>万元</small></div><div class="meter"><div class="bar" aria-hidden="true">'+vals.map((v,i)=>'<span style="flex:'+v+';--c:'+colors[col[i]]+'"></span>').join('')+'</div><div class="legend">'+vals.map((v,i)=>'<div class="row"><span class="key"><i style="--c:'+colors[col[i]]+'"></i>'+names[i]+'</span><b>'+v+' 万元</b></div>').join('')+'</div></div><div class="mini">Huang & Tan (2026) · '+(opt?'The Reborn Princess’s Counterattack':'The Villainess’s Comeback Plan')+'</div></section><section class="trace">'+(opt?
+ '<div class="big em">84.5%<small>保底覆盖的预算比例</small></div><h2>平台承担前期风险，换取独播权</h2><p>平台提供 60 万元保底。扣除服务费并收回保底后，剩余利润由制片方分得 30%，平台分得 70%。</p><p>制片方最终利润约 13.4 万元。项目没有直接花钱投流，但平台仍可能分配推广位。</p>':
+ '<div class="big amber">4.67<small>倍</small></div><h2>投流支出接近制作费的五倍</h2><p>观众付了 210 万元，买流量就花去 140 万元。扣除拍摄制作和其他费用，制片方留下 23.2 万元。</p><p>假设制作费减半、投流费不变，两项合计支出只减少 <strong>8.8%</strong>。这是算例，不能用来估计 AI 实际节省了多少。</p>')+'</section></div>'+call('两种合同，两种风险',opt?'保底降低了制片方的前期风险，代价是让出部分发行控制权。':'快手在 2026 年第三季度提到 AI 短剧的营销预算增长。AI 剧平均花多少钱投流，仍缺少项目账目。[29]')
+}
+function overview(){
+  const rows=[
+    ['创作与版权','东吴和金元区分固定费承制与自担成本的自制。阅文既有小说版权资源，也经营制作工具和播出平台。[25,26,28]','Liu 访谈发现，剧本和资金从哪里来，关系到谁拥有成片版权。Nieborg 与 Poell 则关注平台规则如何进入文化生产。[14,18]'],
+    ['发行与收入','快手披露 AI 短剧营销预算增长。DataEye 统计每家发行方关联的播放增量。前者看支出，后者看注意力。[7,29]','Huang 和 Tan 的制作民族志展示了付费节点怎样进入剧本，以及团队怎样把预算转向转化率较高的宣传素材。[3]'],
+    ['消费与反馈','QuestMobile 追踪 App 和小程序的活跃用户。行业协会还访谈制作机构，调查从业者和用户。[24,27]','Cao 等访谈编剧，追踪评论怎样回到创作。Hu 和 Li 直接询问观众如何理解追剧体验。[9,17]']
+  ];
+  return `<div class="perspectives">
+    <div class="perspectiveHead"><span>环节</span><strong>业界观察</strong><strong>学术研究</strong></div>
+    ${rows.map(([name,business,study])=>`<div><h2>${name}</h2><p><b>业界观察</b>${business}</p><p><b>学术研究</b>${study}</p></div>`).join('')}
+    </div>
+    ${call('初步判断','独立创作者可以完成 AI 短剧，综合平台也能把工具、制作和分发整合到同一集团内。制作机会增加之后，议价权如何变化，仍需比较合同和项目收支。[1,2,14]')}`
+}
+function audience(){
+ return `<div class="split even">
+   <section class="finding">
+    <div class="mono">受众研究能说明什么</div>
+    <h2>同一个观看行为，可以有不同解释。</h2>
+    <p>Hu 与 Li 在中国一座城市结合经验取样、访谈和 4,189 条网上评论，发现有人享受剧情带来的快感，也对故事中的成功逻辑持怀疑态度。[9]</p>
+    <p>Hua 等调查了 2,015 名中国高校学生。自报叙事投入越高的受访者，越常拿现实恋爱与剧情比较。这项横截面调查无法确定因果方向。[31]</p>
+   </section>
+   <section class="trace">
+    <div class="mono">从题材出发的待检验问题</div>
+    ${list([
+      ['viewer','都市日常、家庭伦理与亲情','当照护和工作冲突时，剧情让谁作出牺牲？观众觉得谁有责任？'],
+      ['chat','现代言情、甜宠与婚恋','选择伴侣时，爱情、财富和家庭意见各占多大分量？'],
+      ['pen','重生、穿越、奇幻与逆袭','角色得到改变命运的机会后，靠努力、资源、身份还是规则改变命运？']
+    ])}
+   </section>
+   </div>${call('如何研究时代观念','同一段剧情，分别问观众喜欢什么、赞同什么、现实中愿意接受什么。要讨论观念随时间的变化，还需要在不同时期重复观察。')}`
+}
+function research(){
+ if(mode===1)return studyDesign();
+ return `<div class="evidence">
+  <div><h2>确认供给</h2><p>先试查两周。选择抖音发布方账号和红果新剧页面，记录剧目、原作、制作与发行署名。把生成画面、实拍混制、仅译制辅助和用途未知分别记录。</p></div>
+  <div><h2>跟踪分发</h2><p>连续八周登记新剧，每部跟踪 28 天。分平台比较不同题材、制作方式和发行方在上线清单与榜单中的占比。没有上线清单时只描述榜单。</p></div>
+  <div><h2>配对版本</h2><p>在 YouTube、DramaBox 或 ReelShort 核对同源剧目。分开记录预告、配音、重剪和翻拍，比较哪些情节得到保留，哪些更常用于推广。</p></div>
+  <div><h2>追踪反馈</h2><p>访谈制作团队，核实某次投放、改剧本或续订的依据。再请观众解释不同题材的具体场景，考察消费体验与价值判断如何联系。</p></div>
+ </div>${call('试点交付','先做出一张可核查的剧目追踪表，每行能回到原作、上线页面、推广片段、榜单记录和制作证据。以此判断哪些产业关系与文化问题能继续研究。')}`
+}
+const tagGroups={
+ "主题情节": [
+  ["逆袭", 971, 21048],
+  ["奇幻脑洞", 674, 11002],
+  ["都市日常", 589, 4589],
+  ["穿越", 485, 7668],
+  ["重生", 383, 15552],
+  ["系统", 341, 6522],
+  ["玄幻仙侠", 239, 8456],
+  ["战神归来", 219, 7066],
+  ["现言甜宠", 175, 9160],
+  ["喜剧", 170, 3011],
+  ["现代言情", 126, 10003],
+  ["异能", 123, 1189],
+  ["古风权谋", 89, 1406],
+  ["种田", 74, 830],
+  ["豪门恩怨", 69, 573],
+  ["悬疑推理", 65, 3018],
+  ["亲情", 54, 338],
+  ["赘婿逆袭", 43, 1141],
+  ["打脸虐渣", 33, 328],
+  ["家庭伦理", 27, 2768],
+  ["无敌神医", 20, 529],
+  ["武侠", 15, 153],
+  ["古风言情", 11, 483],
+  ["女性成长", 9, 134],
+  ["娱乐圈", 7, 87],
+  ["都市修仙", 6, 64],
+  ["虐恋", 5, 85],
+  ["家国情怀", 4, 32],
+  ["奇幻爱情", 3, 40],
+  ["年代爱情", 2, 34],
+  ["马甲", 2, 24],
+  ["恐怖", 2, 37],
+  ["破镜重圆", 2, 28],
+  ["传承觉醒", 1, 36],
+  ["穿书", 1, 65],
+  ["追妻", null, 7],
+  ["动作", null, 60],
+  ["暗恋成真", null, 2],
+  ["闪婚", null, 2],
+  ["商战", null, 4]
+ ],
+ "时代背景": [
+  ["现代", 479, 13766],
+  ["古代", 476, 8116],
+  ["乡村", 194, 2254],
+  ["年代", 190, 2329],
+  ["架空", 175, 1205],
+  ["职场", 51, 1284],
+  ["荒岛", 38, 346],
+  ["校园", 28, 1173],
+  ["民国", 18, 148]
+ ],
+ "角色设定": [
+  ["丧尸", 79, 574],
+  ["银发", 46, 554],
+  ["总裁", 34, 589],
+  ["王妃", 19, 1425],
+  ["大女主", 13, 287],
+  ["萌宝", 12, 515],
+  ["强者回归", 8, 81],
+  ["神豪", 8, 265],
+  ["大男主", 3, 39],
+  ["小人物", 2, 25],
+  ["强强联合", 2, 7],
+  ["高手下山", 1, 6],
+  ["欢喜冤家", 1, 5],
+  ["天下无敌", 1, 76],
+  ["黑道", 1, 2],
+  ["皇后", 1, 5],
+  ["青梅竹马", null, 7],
+  ["团宠", null, 1],
+  ["灵魂互换", null, 3],
+  ["女帝", null, 3],
+  ["龙王", null, 40],
+  ["替身", null, 1],
+  ["大叔", null, 2],
+  ["真假千金", null, 10]
+ ]
+};
+const samples=[
+ {name:'红果上榜新剧',total:1771,base:'1,771',source:'第 20、25 页'},
+ {name:'抖音原生新剧',total:221900,base:'约 221,900',source:'第 7、16 页'}
+];
+let sampleIndex=0;
+let categoryIndex=0;
+let expanded=false;
+const tagNames=Object.keys(tagGroups);
+function tagRows(sample,category){
+  return tagGroups[category]
+    .filter(row=>row[sample+1]!=null)
+    .map(row=>{
+      const count=row[sample+1];
+      const value=100*count/samples[sample].total;
+      const pct=value.toFixed(value<1?3:2);
+      const conflict=sample===0&&['现代','古代'].includes(row[0]);
+      return {name:row[0],count,value,pct,conflict};
+    })
+    .sort((a,b)=>b.count-a.count);
+}
+function downloadTags(){
+  const lines=['平台样本,类别,标签,关联部数,分母,占比(%),统计说明,来源页码'];
+  samples.forEach((platform,i)=>{
+    for(const group of tagNames){
+      for(const item of tagRows(i,group)){
+        const flag=item.conflict?'取气泡图数值，正文将现代与古代对调':i?'按约22.19万部折算，标签覆盖率未知':'按上榜新剧样本量折算';
+        lines.push([platform.name,group,item.name,item.count,platform.total,item.pct,flag+'；标签可重叠','DataEye 2026上半年 '+platform.source].join(','));
+      }
+    }
+  });
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='AI剧与漫剧题材分布-2026上半年.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function chooseTags(group,index){
+  if(group==='sample')sampleIndex=index;
+  if(group==='category')categoryIndex=index;
+  expanded=group==='expand'?!expanded:false;
+  const scroll=window.scrollY;
+  render();
+  window.scrollTo(0,scroll);
+  document.querySelector('[data-control="'+group+'"] [aria-pressed="true"]')?.focus({preventScroll:true});
+}
+function genres(){
+ const sample=samples[sampleIndex];
+ const category=tagNames[categoryIndex];
+ const rows=tagRows(sampleIndex,category);
+ const subset=expanded?rows:rows.slice(0,10);
+ const conflict=!sampleIndex&&categoryIndex===1;
+ const insights=[
+  ['都市日常有 589 部，穿越 485 部，重生 383 部。日常生活与幻想在同一份榜单上都很常见。','现代和古代各占约 27%。乡村、年代和架空各涉及约一成上榜作品。','丧尸、银发、总裁是图中关联部数最多的三个角色标签。银发指角色设定，观众年龄需另查。'],
+  ['重生、奇幻脑洞、现代言情各关联超过一万部作品。现言甜宠和玄幻仙侠也各超过八千部。','现代和古代是关联剧目最多的两个背景。年代、乡村、职场和校园分别列项。','王妃关联 1,425 部。总裁、丧尸、银发、萌宝各关联超过 500 部。']
+ ];
+ return `<div class="genreLayout">
+  <div class="tagSettings">
+    <div data-control="sample">${tabBar(samples.map(s=>s.name),sampleIndex,"selectSample")}</div>
+    <div data-control="category">${tabBar(tagNames,categoryIndex,"selectCategory")}</div>
+    <h2>${sample.base} 部</h2>
+    <p class="mini">${sampleIndex?'抖音端原生 AI 剧与漫剧新剧总数。每项为标签关联部数除以约 22.19 万，标签覆盖率未知。':'红果每月上榜 AI 剧与漫剧新剧样本。未上榜作品不在分母中。'}</p>
+    <p class="tagInsight">${insights[sampleIndex][categoryIndex]}</p>
+    <p class="mini">${conflict?'* 第 25 页图中现代 479 部、古代 476 部，正文相反。表内按图转录。':'占比按关联剧目数计算，反映题材在样本中的出现频率。原图未列的标签不作零处理。'}</p>
+    <button class="under" onclick="downloadTags()">下载两平台全部标签 CSV</button>
+  </div>
+  <div>
+    <div class="tagHeader"><strong>${category}</strong><span>关联部数</span><span>${sampleIndex?'估算占比':'样本占比'}</span></div>
+    ${subset.map(row=>`<div class="tagLine">
+      <div><i style="width:${row.value}%"></i><span>${row.name}${row.conflict?' *':''}</span></div>
+      <span>${row.count.toLocaleString('en-US')}</span><strong>${row.pct}%</strong>
+    </div>`).join('')}
+    <div class="tagBottom"><span>已列 ${subset.length} / ${rows.length} 项</span>
+    ${rows.length>10?'<button class="under" aria-expanded="'+expanded+'" onclick="chooseTags(\'expand\')">'+(expanded?'收起列表':'展开全部 '+rows.length+' 项')+'</button>':''}</div>
+  </div>
+ </div>`
+}
+function selectSample(i){chooseTags('sample',i)}
+function selectCategory(i){chooseTags('category',i)}
+
+function globalTrade(){
+  return `
+    <div class="split even">
+      <section class="finding">
+        <div class="mono">ReelShort 的美国市场</div>
+        <h2>网文 IP 如何进入当地的故事？</h2>
+        <p>Tang 与 Wang 结合内容分析和 12 次半结构访谈，发现 ReelShort 一边整合 IP 开发，一边为美国市场改写叙事。研究覆盖短剧这一大类。<sup>[30]</sup></p>
+        <p>一个可以追踪的变化是，同一场家庭冲突到了另一个版本，谁有权做决定，主角最后又靠什么取胜？</p>
+      </section>
+      <section class="trace">${list([
+        ['dist','推介成片','一支团队向 TikTok 推介曾在红果上线的 AI 角色古装剧。后续发行情况仍需核实。[1]'],
+        ['local','改写场景','戛纳展出的工具可以保留原片部分运镜和节奏，调整人物、场景和美术风格。[5]'],
+        ['model','输出制作系统','广西企业在越南部署工具，当地十余人的团队可从剧本、分镜做到成片。[19]']
+      ])}</section>
+    </div>
+    ${call('观众在哪里','据 Sensor Tower 估计，2026 年第一季度，东南亚、拉美与印度合计占短剧应用全球下载量的四分之三以上。具体哪部剧被当地观众看完，仍需要作品级数据。[21]')}`
+}
+function visibility(){
+  return `
+    <div class="evidence">
+      <div><h2>新剧供给</h2><p>DataEye 2026 年上半年在抖音监测到约 22.19 万部原生新剧，1,055 部播放破亿。这个样本合并 AI 剧和漫剧，与红果上榜样本的入选条件不同。<sup>[7]</sup></p></div>
+      <div><h2>分发集中</h2><p>抖音排名前 15 的发行平台中，番茄占这组平台播放增量的 67.9%。只看高播放作品，容易把少数发行方的选题当成整个市场的偏好。<sup>[7]</sup></p></div>
+      <div><h2>实际接触</h2><p>QuestMobile 统计的 2026 年 2 月短剧 App 和微信小程序月活分别为 3.35 亿与 4.27 亿，合并去重为 7.18 亿。同一个人可能从多个入口看剧。这组数据涵盖一般短剧。<sup>[27]</sup></p></div>
+      <div><h2>推荐规则</h2><p>广电总局按投资和题材等分类管理微短剧。2026 年 12 月的专项治理进一步涉及同质化作品在榜单、推荐与搜索中的位置。AI 标识另有规定。<sup>[10–12]</sup></p></div>
+    </div>
+    ${call('学术研究','Yan 和 Chen 分析了 YouTube 上的 895 条中国短剧视频。频道订阅人数是其模型中对累计播放量预测力最强的变量。因此，比较题材时还应考虑账号规模。[8]')}`
+}
+
+function feedback(){
+ const a=[['viewer','观众行动','有人点开预告，有人中途离开，也有人付费解锁。'],['platform','平台记录','播放、停留和付费是不同指标。制作方只能看到部分数据。'],['dist','团队判断','推广团队比较素材的转化表现，编剧也会参考观众留言。'],['pen','下一次决策','换预告片、改解锁节点、重写情节或委制新剧，含义各不相同。']];
+ return '<div class="trail">'+a.map(([i,t,d])=>'<section><div class="orb">'+icon(i,30)+'</div><h3>'+t+'</h3><p>'+d+'</p></section>').join('')+'</div><div class="compare"><section><div class="mono">已有证据</div><h3>团队根据转化表现调整投放</h3><p>制作民族志记录了团队测试素材、调整推广预算的做法。Cao 等人在 CHI 2026 发表的 28 名编剧访谈记录了评论、转发和网络迷因如何进入创作。[3,17]</p></section><section><div class="mono amber">仍待验证</div><h3>是谁决定再拍一部同类作品？</h3><p>要追踪同一部剧的反馈，需要对照有日期的表现报告、前后两个创作版本，以及决策者对改动原因的说明。</p></section></div>'+call('从剧集回到原著','阅文称《三千庇护》全平台播放超过 30 亿次，原著进入起点畅销榜前十。公司认为改编剧带动了阅读，实际有多少观众转成读者仍待核实。[28]')
+}
+function studyDesign(){return  '<div class="split even"><section>'+list([['dist','先确定供给范围','从发行方署名和新剧列表确定账号。连续八周记录上线作品，每部跟踪 28 天，按平台、上线周次和制作方式抽样。'],['eye','比较同一批作品','在全部新剧与其中上榜的子样本中，分别计算每类题材的占比。每部作品只计一次，另记上榜天数。'],['local','配对跨语言版本','用版权、署名和关键场景核实版本关系，分开记录配音、重剪与翻拍。']])+'</section><section class="trace"><div class="mono">示例计算 · 假设数据</div><h2>同一类题材在榜单上更常见吗？</h2>'+['全部新剧 · 20 / 100','其中上榜 · 10 / 25'].map((t,i)=>'<div class="meter"><div class="row"><span>'+t+'</span><strong>'+[20,40][i]+'%</strong></div><div class="bar" style="height:17px;background:#e4e8e7"><span style="width:'+[20,40][i]+'%;--c:'+colors[i+1]+'"></span></div></div>').join('')+'<p>相差 20 个百分点，只说明该题材在榜单中更突出。还需考察发行商、推广、题材和上线时间。</p></section></div>'+call('拟议试点','先用两周核实数据可得性。若只能看到榜单，结论限于榜单构成。未披露 AI 用途的作品单列，无法核实的结局记为未知。')}
+const refs=[["Yu Ran，","Separating fad from fiction","https://www.chinadaily.com.cn/a/202612/08/WS6b174087e4b03ebf851a0cdf.html","，《中国日报》，2026 年 12 月 8 日。创作者特写及向海外发行方推介作品的报道。"],["快手科技，","2025 年第二季度及中期业绩","https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-technology-announces-second-quarter-and-interim-2025","。企业对可灵 AI 与快手星芒短剧合作的说明。"],["Xinxin Huang 和 Kun Tan，","The Conversion game","https://doi.org/10.1177/13548565261418922","，Convergence，第 32 卷第 6 期，2026 年，第 2388–2403 页。采用生产民族志与访谈，尤其可参见表 2 及其配套财务说明。"],["","江西微短剧制作报道","https://www.jx.news.cn/20260703/f63c8a6c3a73440e8c09553c7e333d59/c.html","，新华网江西频道，2026 年 7 月 3 日。制作流程的现场报道及企业陈述。"],["新华社，","戛纳行业活动上的 AI 制作与本地化","https://www.news.cn/20261016/593cbf1b752c405e966a8a3803557b7b/c.html","，2026 年 10 月 16 日。行业演示及企业管理人员的陈述。"],["","中国 AI 短剧工具与海外制作实践","https://www.zaobao.com.sg/en/news/china/big-read-chinas-ai-micro-drama-empire-goes-global-along-its-tools-and-tropes","，《联合早报》。有关制作流程协调和跨国工具供应商的访谈。"],["DataEye 研究院，","2026上半年国内AI剧漫剧数据报告","","，第 7–11、20–22、25 页。商业监测数据来自 DataEye-ADX。未能取得逐部剧目的底层记录，无法独立复现结果。"],["Yunqiu Yan 和 Fangxi Chen，","View accumulation for Chinese short-form dramas on YouTube","https://doi.org/10.3389/fhumd.2026.1814966","，Frontiers in Human Dynamics，2026 年。对视频关注度的观察性分析。"],["Ruixin Hu 和 Yue Li，","Bingeing on Daydreams","https://doi.org/10.1177/20594364261487524","，Global Media and China，2026 年。研究一座城市中的观众如何解读作品。"],["国家广播电视总局，","微短剧专项治理推进会","https://www.nrta.gov.cn/col/col3988/art/2026/art_7aac908af6562d40485efb84d2f35b01.html","，2026 年 12 月 1 日。有关治理重点与工作要求的官方说明。"],["国家广播电视总局，","《微短剧发展管理办法》（第 16 号令）","https://www.nrta.gov.cn/art/2026/7/31/art_3525_73828.html","，2026 年 7 月 31 日，重点参见第二、第五和第八条。"],["国家互联网信息办公室等四部门，","《人工智能生成合成内容标识办法》","https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm","，2025 年，重点参见第四至第六条。"],["YouTube 帮助中心，","Disclosing use of GenAI content","https://support.google.com/youtube/answer/14328491?hl=en","。平台的 AI 内容披露指引。"],["Chengyao Liu，","Producing Commissioned Drama for Chinese Short Video Platforms","https://doi.org/10.1177/15274764261461453","，Television & New Media，2026 年。从业者访谈与行业观察。"],["火山引擎，","模型计费文档","https://docs.volcengine.com/docs/lake-ai-service/large-model-billing?lang=zh","。参见使用 Seedance 2.0 的增强版视频生成计费示例。价格随具体服务和配置而异。"],["Chao Tang，","The autonomy paradox in AI-generated content adoption","https://doi.org/10.1371/journal.pone.0336166","，PLOS ONE，第 21 卷第 1 期，2026 年。问卷调查与访谈。"],["Gengchen Cao、Tianke He、Yixuan Liu 和 RAY LC，","Audience in the Loop","https://doi.org/10.1145/3772318.3790592","，CHI 2026。"],["David B. Nieborg 和 Thomas Poell，","The platformization of cultural production","https://doi.org/10.1177/1461444818769694","，New Media & Society，2018 年。提供理论框架。"],["新华社，","东南亚的微短剧制作与观看","https://www.news.cn/20261203/d2c6aea426d8477794b6e9eb72fda253/c.html","，2026 年 12 月 3 日。包含越南的制作案例。"],["Sensor Tower，","State of Short Drama Apps 2025","https://sensortower.com/blog/state-of-short-drama-apps-2025","。应用收入和下载量估算。"],["Sensor Tower，","State of Short Drama Apps 2026","https://sensortower.com/blog/state-of-short-drama-apps-2026-report?facet=app&mode=dark","。分地区下载量和各应用的内购收入。"],["Google for Developers，","YouTube Data API 请求示例","https://developers.google.com/youtube/data/sample_requests","。介绍如何获取频道上传的内容并逐项列出播放列表中的视频。"],["Google for Developers，","YouTube 视频资源文档","https://developers.google.com/youtube/data/reference/rest/v3/videos?hl=en","。指标定义与可用字段。"],["中国网络视听协会，","《中国微短剧行业发展白皮书（2025）》主要发现","","，2025 年 11 月，PDF 第 4、14、19、24 页。"],["东吴证券，","AI影视：大模型C端最快规模化应用场景","","，2026 年 10 月 27 日，第 6–8、15–18 页。"],["金元证券，","AI+影视：从漫剧到长剧，内容生态将如何演变","","，2026 年 9 月 30 日，第 13、15–16 页。"],["QuestMobile 研究院，","2026 短剧行业洞察报告","https://www.questmobile.com.cn/research/report/2041710682848727041/","，2026 年 4 月，PDF 第 4、6 页。"],["阅文集团，","2026 年中期报告","https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600256.pdf#page=8","，第 8–10 页。企业披露。"],["快手科技，","2026 年第三季度未经审计业绩","https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-technology-announces-third-quarter-2026-unaudited","。企业披露。"],["Wenjia Tang & Yiwen Wang, ","ReelShort as a New Template of International Short-drama Business","https://doi.org/10.1177/20594364251366414",", Global Media and China, 11(4), 2026 (online 2025)."],["Yanli Hua et al., ","Micro-Drama narrative engagement and marriage anxiety among Chinese college and university students","https://pubmed.ncbi.nlm.nih.gov/43016792/",", Frontiers in Psychology, 2026. DOI 10.3389/fpsyg.2026.1929861."],["Haoyuan Shi et al., ","DramaChain Bench","https://arxiv.org/abs/2609.00646",", arXiv:2609.00646, 2026. 技术预印本。"]];
+const types=['媒体报道','企业披露','同行评议','现场报道','媒体报道','媒体报道','行业监测','同行评议','同行评议','政策文件','政策文件','政策文件','平台规则','同行评议','计费文档','同行评议','CHI 会议论文','同行评议','媒体报道','行业估算','行业估算','官方文档','官方文档','协会白皮书','证券研报','证券研报','行业监测','企业中报','企业季报','期刊论文','期刊论文','技术预印本'];
+function refList(ids){return ids.map(i=>{const [a,b,url,d]=refs[i-1];return '<div class="ref"><small>['+i+']　'+types[i-1]+'</small>'+a+(url?'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+b+'</a>':'<strong>'+b+'</strong>')+d+'</div>'}).join('')}
+function show(line,html){$('#eyeline').textContent=line;detail.innerHTML=html;if(!drawer.open)drawer.showModal();drawer.scrollTop=0;$('#close').focus({preventScroll:true})}
+function sources(all=false){show('AI 短剧研究','<h2 id="dialogtitle">资料与出处</h2>'+tabBar(['本章来源','全部 32 项'],Number(all),'sources')+'<div class="small">'+(all?'涵盖中国生产与发行及部分跨境路径，全球市场数据另列口径。':pages[current][0]+' · 来源编号与研究报告一致。')+'</div>'+refList(all?refs.map((_,i)=>i+1):pages[current][4]))}
+drawer.addEventListener('click',e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()})
+$('#refs').innerHTML=icon('book')+'资料来源';$('#close').innerHTML=icon('close');
+function syncFull(){let full=document.fullscreenElement;$('#expand').innerHTML=icon(full?'shrink':'expand',17)+(full?'退出':'全屏');$('#expand').hidden=!document.fullscreenEnabled;$('#expand').style.display=document.fullscreenEnabled?'':'none'}
+function expand(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>show('演示','<h2 id="dialogtitle">浏览器未开放全屏</h2><p>请使用浏览器菜单中的全屏功能。</p>'))}
+document.addEventListener('fullscreenchange',syncFull);syncFull();
+const pad=n=>String(n).padStart(2,'0');
+$('nav').innerHTML=pages.map(([t],i)=>'<button onclick="go('+i+')">'+t+'</button>').join('');
+$('.steps').innerHTML=pages.map(([t],i)=>'<button aria-label="'+t+'" title="'+t+'" onclick="go('+i+')"></button>').join('');
+function switchMode(i){mode=i;render();$('.headline .tabs button[aria-pressed=true]')?.focus({preventScroll:true})}
+const notes=[
+  '',
+  '本轮综述覆盖中国市场与部分跨境路径，共 32 项来源。',
+  '用滑块查看生成次数如何改变单个镜头的费用 [15]。',
+  '实拍短剧合同案例 · Huang & Tan，表 2 [3]',
+  'DataEye、QuestMobile 与国家广播电视总局文件',
+  'DataEye《2026 上半年国内 AI 剧漫剧数据报告》[7]',
+  '跨境案例与应用市场估计的口径不同。',
+  '一般短剧的制作访谈与阅文集团个案',
+  '受众研究涉及一般短剧，所列问题为拟议访谈内容。',
+  '后续研究设想 · 样本量与观察期有待试点确认'
+];
+function render(){
+ const page=pages[current];
+ const map=page[1]==='network';
+ let tabs='';
+ if(map) tabs=tabBar(labels,layer,'activate',true);
+ if(page[1]==='finance') tabs=tabBar(['付费解锁','独播保底'],mode,'switchMode');
+ if(page[1]==='research') tabs=tabBar(['研究路径','抽样与计算'],mode,'switchMode');
+ const headline=`
+    <div class="headline"><h1>${page[2]}</h1>${tabs}</div>
+    <p class="lead">${page[3]}</p>`;
+ const sections=[null,overview,production,finance,visibility,genres,globalTrade,feedback,audience,research];
+ const content=map?'<div class="stage"></div>':sections[current]();
+ $('#page').innerHTML=`${headline}
+   <div class="content">${content}</div>
+   <div class="footnote">
+      <span id="mapnote">${page[1]==='genres'?notes[current]+' · '+samples[sampleIndex].source:notes[current]}</span>
+      <button onclick="sources()">本章来源（${page[4].length}）</button>
+   </div>`;
+ if(map)drawMap();
+ if(page[1]==='production')cost();
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-current',current===j));
+ document.querySelectorAll('.steps button').forEach((el,j)=>el.className=j===current?'on':j<current?'past':'');
+ $('#count').innerHTML='<b>'+pad(current+1)+'</b> / '+pad(pages.length);
+ $('#prev').disabled=current===0;
+ $('#next').textContent=current===pages.length-1?'回到开头':'下一页';
+ document.title=page[0]+' · AI 短剧的全球生产与消费'
+}
+function go(i,historyWrite=true){
+ if(i<0||i>=pages.length)return;
+ current=i;mode=0;layer=0;expanded=false;
+ if(historyWrite&&location.hash!=='#'+pages[i][1])history.pushState(null,'','#'+pages[i][1]);
+ render();window.scrollTo(0,0);
+ const active=$('nav button[aria-current=true]');$('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-30;
+ $('#page').classList.remove('enter');void $('#page').offsetHeight;$('#page').classList.add('enter');
+}
+function readHash(){go(Math.max(0,pages.findIndex(p=>'#'+p[1]===location.hash)),false)}
+window.addEventListener('hashchange',readHash);compact.addEventListener('change',()=>{if(current===0)drawMap()});
+document.addEventListener('keydown',e=>{
+ if(drawer.open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='INPUT'||e.defaultPrevented)return;
+ let k=e.key;
+ if(k==='ArrowRight'||k==='PageDown')go(current+1);
+ else if(k==='ArrowLeft'||k==='PageUp')go(current-1);
+ else if(k==='Home')go(0);else if(k==='End')go(pages.length-1);else return;
+ e.preventDefault()
+});
+readHash();
+</script>
+</body>
+</html>
